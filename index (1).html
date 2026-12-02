@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a3a">
+<title>PolyConnect — CST</title>
+<style>
+:root{
+  --ink:#0e1a33;--muted:#5d6c8c;--blue:#1f5eff;--navy:#0b1a3a;--mint:#2ee6a6;--red:#e5484d;
+  --radius:24px;
+  --glass:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.32));
+  --glass-b:1px solid rgba(255,255,255,.75);
+  --glass-s:0 12px 34px -14px rgba(31,60,140,.40),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);
+  --blur:blur(22px) saturate(170%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#eaf0ff}
+html,body{margin:0;padding:0}
+body{
+  color:var(--ink);font-family:"Noto Sans Bengali",system-ui,sans-serif;
+  padding-bottom:120px;min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 12% 8%,#86b0ff 0,transparent 42%),
+    radial-gradient(circle at 88% 22%,#c7a6ff 0,transparent 40%),
+    radial-gradient(circle at 18% 78%,#86efd0 0,transparent 38%),
+    radial-gradient(circle at 92% 92%,#ffc4a0 0,transparent 38%),
+    #eaf0ff;
+}
+button,input,textarea,select{font:inherit}
+
+.topbar{
+  margin:12px 12px 0;padding:20px 18px;border-radius:30px;color:#fff;
+  background:linear-gradient(150deg,rgba(11,26,58,.82),rgba(31,60,170,.62));
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 40px -18px rgba(11,26,58,.7),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.brandrow,.brand{display:flex;align-items:center;gap:12px}
+.brandrow{justify-content:space-between}
+.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(77,134,255,.9));
+  border:1px solid rgba(255,255,255,.6);font-size:22px;font-weight:900;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+h1{font-size:21px;margin:0}
+h1 span{color:#9cc2ff}
+.sub{font-size:12px;color:#c3d2f3;margin-top:4px}
+.badge{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);border-radius:99px;font-size:12px;color:#e6eeff}
+
+main{padding:16px;max-width:720px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+
+.card,.notice{
+  background:var(--glass);border:var(--glass-b);box-shadow:var(--glass-s);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+}
+.card{border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 4px 10px}
+.section-title h2{font-size:17px;margin:0}
+h2{font-size:17px;margin:0 0 4px}
+.linkbtn{border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer}
+
+.live{
+  color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(31,94,255,.86),rgba(88,70,230,.74),rgba(15,54,168,.82));
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 20px 44px -18px rgba(31,70,230,.8),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.live::after{content:"";position:absolute;top:-60%;left:-20%;width:90%;height:120%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
+.live>*{position:relative;z-index:1}
+.live-head{display:flex;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(217,249,236,.92);color:#0a7a52;font-size:12px;font-weight:800}
+.pill.off{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.date{font-size:12px;text-align:right;color:#dce7ff}
+.subject{display:flex;align-items:center;gap:12px;margin-top:18px}
+.subicon{width:50px;height:50px;border-radius:17px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:24px}
+.subject h3{font-size:19px;margin:0}
+.meta{display:grid;gap:8px;margin-top:14px;font-size:14px;color:#e8efff}
+.progress{margin-top:18px}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .3s linear}
+.progress-foot{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;color:#dce7ff}
+.ring-wrap{display:none;position:relative;width:110px;height:110px;margin:18px auto 0}
+.ring-wrap svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.28);stroke-width:9}
+.ring-fg{fill:none;stroke:var(--mint);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;color:#fff}
+.ring-txt b{display:block;font-size:24px}
+
+.nextcard,.hwcard{display:flex;align-items:center;gap:14px}
+.hwcard{cursor:pointer}
+.nexticon{width:48px;height:48px;border-radius:16px;background:rgba(239,233,255,.8);border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:24px}
+.hwcard .nexticon{background:rgba(255,241,224,.85)}
+.nextcard .lbl{font-size:12px;color:var(--muted)}
+.nextcard .name{font-size:16px;font-weight:800;margin-top:3px}
+.nextcard .sm{font-size:12px;color:var(--muted);margin-top:4px}
+.tag{font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(239,233,255,.85);color:#5b3fd6;border:1px solid rgba(255,255,255,.8)}
+.hwcard .tag{background:rgba(255,241,224,.9);color:#b25e00}
+
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.7)}
+.row:last-child{border-bottom:0}
+.slot{min-width:74px;padding:9px 5px;border-radius:13px;text-align:center;font-size:12px;font-weight:800;background:rgba(234,241,255,.85);color:#1f4fd6;border:1px solid rgba(255,255,255,.8)}
+.slot.free{background:rgba(255,244,220,.9);color:#9a5a00}
+.info{min-width:0;flex:1}
+.info b{display:block;font-size:14px}
+.info small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
+.chip{flex-shrink:0;border:var(--glass-b);background:var(--glass);box-shadow:var(--glass-s);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  padding:10px 14px;border-radius:16px;font-size:13px;font-weight:800;color:var(--ink)}
+.chip.active{background:linear-gradient(135deg,rgba(11,26,58,.9),rgba(31,60,170,.85));color:#fff;border-color:rgba(255,255,255,.3)}
+
+.notice{border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.notice b{display:block;font-size:15px}
+.notice p{font-size:13px;line-height:1.7;white-space:pre-wrap}
+.hw{border-left:5px solid #ff9f1a}
+.hw.soon{border-left-color:var(--red)}
+.hw .subj{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,241,224,.9);color:#b25e00;margin-bottom:8px}
+.hw .due{font-size:12px;font-weight:800;color:#b25e00}
+.hw.soon .due{color:var(--red)}
+.meta2,.hint{font-size:12px;color:var(--muted);line-height:1.7}
+.empty{text-align:center;padding:24px 12px;color:var(--muted);border:1px dashed rgba(93,108,140,.4);border-radius:20px;background:rgba(255,255,255,.3)}
+
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.85);border-radius:15px;padding:13px;
+  background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 1px 3px rgba(31,60,140,.12);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#7fa6ff;background:rgba(255,255,255,.85)}
+input[type=checkbox]{width:auto;padding:0;margin:0}
+textarea{min-height:100px;resize:vertical}
+.chk{display:flex;align-items:center;gap:10px;margin-top:16px}
+
+.btn{width:100%;border:1px solid rgba(255,255,255,.5);border-radius:15px;padding:14px;margin-top:14px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,rgba(31,94,255,.95),rgba(77,134,255,.9));
+  box-shadow:0 10px 22px -10px rgba(31,94,255,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.light{background:rgba(234,241,255,.8);color:#1f4fd6;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.btn.danger{width:auto;background:rgba(253,236,236,.9);color:var(--red);padding:8px 12px;box-shadow:none}
+.btn.small{width:auto;margin:0;padding:8px 14px}
+.msg{font-size:13px;margin-top:10px;font-weight:700}
+.msg.err{color:var(--red)}
+.msg.ok{color:#0a7a52}
+.hidden{display:none!important}
+
+.admintabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.admintabs .chip{flex:1 0 auto;text-align:center;padding:10px 12px}
+.admintabs .chip.logout{color:var(--red)}
+.arow{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.7)}
+.arow:last-child{border-bottom:0}
+.arow .row{border-bottom:0;padding-bottom:6px}
+.acts{display:flex;gap:8px;padding-bottom:8px}
+.banner{background:rgba(255,244,220,.9);color:#9a5a00;border-radius:15px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:6px}
+.prow{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.prow span{font-size:12px;font-weight:800;color:var(--muted)}
+.prow input{padding:10px}
+
+.nav{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;
+  max-width:560px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);padding:8px;border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.4));
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 18px 40px -14px rgba(31,60,140,.5),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.nav button{border:0;background:none;color:#6b7a99;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:11px;font-weight:800;border-radius:22px}
+.nav button.active{color:var(--blue);background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 4px 12px -6px rgba(31,94,255,.5)}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brandrow">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Poly<span>Connect</span></h1>
+        <div class="sub">Pabna Govt. Polytechnic · CST · 1CSTB</div>
+      </div>
+    </div>
+    <button class="btn light" style="width:auto;margin:0" onclick="go('notices')">🔔 নোটিশ</button>
+  </div>
+  <span class="badge">Developed by Prithibi</span>
+</header>
+
+<main>
+<section class="page active" id="page-home">
+  <div class="card live">
+    <div class="live-head">
+      <span class="pill off" id="statusPill"><i></i><span id="statusText">লোড হচ্ছে</span></span>
+      <div class="date" id="todayDate"></div>
+    </div>
+    <div class="subject">
+      <div class="subicon">💻</div>
+      <h3 id="currentClass">লোড হচ্ছে...</h3>
+    </div>
+    <div class="meta">
+      <div id="roomText">রুম জানা যাচ্ছে না</div>
+      <div id="timeText">সময় হিসাব করা হচ্ছে</div>
+    </div>
+    <div class="ring-wrap" id="ringWrap">
+      <svg viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="54"/>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54" stroke-dasharray="339.29" stroke-dashoffset="339.29"/>
+      </svg>
+      <div class="ring-txt"><div><b id="ringMin">--</b>মিনিট বাকি</div></div>
+    </div>
+    <div class="progress hidden" id="progressWrap">
+      <div class="bar"><div class="fill" id="progressFill"></div></div>
+      <div class="progress-foot"><span id="progStart"></span><span id="progLeft"></span></div>
+    </div>
+  </div>
+
+  <div class="card nextcard">
+    <div class="nexticon">⏰</div>
+    <div style="flex:1;min-width:0">
+      <div class="lbl">পরবর্তী ক্লাস</div>
+      <div class="name" id="nextName">—</div>
+      <div class="sm" id="nextSub"></div>
+    </div>
+    <span class="tag" id="nextTag">আজ</span>
+  </div>
+
+  <div class="card hwcard" onclick="go('homework')">
+    <div class="nexticon">📚</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;color:var(--muted)">হোমওয়ার্ক</div>
+      <div style="font-size:16px;font-weight:800;margin-top:3px" id="hwHomeText">লোড হচ্ছে...</div>
+    </div>
+    <span class="tag" id="hwHomeTag">দেখো</span>
+  </div>
+
+  <div class="section-title">
+    <h2>আজকের ক্লাস</h2>
+    <button class="linkbtn" onclick="go('routine')">সবগুলো দেখুন</button>
+  </div>
+  <div class="card" style="padding:6px 16px"><div id="todayList"></div></div>
+
+  <div class="section-title"><h2 id="tmTitle">আগামীকালের ক্লাস</h2></div>
+  <div class="card" style="padding:6px 16px"><div id="tmList"></div></div>
+
+  <div class="section-title"><h2>সাম্প্রতিক নোটিশ</h2></div>
+  <div id="noticePreview"></div>
+</section>
+
+<section class="page" id="page-routine">
+  <div class="section-title"><h2>ক্লাস রুটিন</h2></div>
+  <div class="chips" id="dayChips"></div>
+  <div class="card" style="padding:6px 16px"><div id="routineList"></div></div>
+</section>
+
+<section class="page" id="page-homework">
+  <div class="section-title">
+    <h2>📚 হোমওয়ার্ক</h2><span class="hint" id="hwCount">০ টি</span>
+  </div>
+  <div class="hint" id="hwStatus"></div>
+  <div id="hwList"></div>
+</section>
+
+<section class="page" id="page-notices">
+  <div class="section-title">
+    <h2>নোটিশ বোর্ড</h2><span class="hint" id="noticeCount">০ টি</span>
+  </div>
+  <div class="hint" id="noticeStatus"></div>
+  <div id="noticeList"></div>
+</section>
+
+<section class="page" id="page-admin">
+  <div class="card" id="loginBox">
+    <h2>Admin লগইন</h2>
+    <label for="adminEmail">ইমেইল</label>
+    <input id="adminEmail" type="email" autocomplete="username">
+    <label for="adminPass">পাসওয়ার্ড</label>
+    <input id="adminPass" type="password" autocomplete="current-password">
+    <button class="btn" onclick="adminLogin()">লগইন করো</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+
+  <div class="hidden" id="adminArea">
+    <div class="admintabs">
+      <button class="chip active" data-tab="notice" onclick="adminTab('notice')">🔔 নোটিশ</button>
+      <button class="chip" data-tab="hw" onclick="adminTab('hw')">📚 হোমওয়ার্ক</button>
+      <button class="chip" data-tab="routine" onclick="adminTab('routine')">📅 রুটিন</button>
+      <button class="chip logout" onclick="adminLogout()">লগআউট</button>
+    </div>
+
+    <div id="tab-notice">
+      <div class="card">
+        <h2>নতুন নোটিশ</h2>
+        <label for="noticeTitle">শিরোনাম</label>
+        <input id="noticeTitle" placeholder="নোটিশের শিরোনাম">
+        <label for="noticeBody">বিস্তারিত</label>
+        <textarea id="noticeBody" placeholder="নোটিশের বিস্তারিত"></textarea>
+        <button class="btn" onclick="publishNotice()">নোটিশ প্রকাশ করো</button>
+        <div id="publishMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <h2>প্রকাশিত নোটিশ</h2>
+        <div id="adminNoticeList"></div>
+      </div>
+    </div>
+
+    <div class="hidden" id="tab-hw">
+      <div class="card">
+        <h2>📚 নতুন হোমওয়ার্ক</h2>
+        <label for="hwSubject">সাবজেক্ট</label>
+        <select id="hwSubject"></select>
+        <label for="hwDetails">হোমওয়ার্ক কী করতে হবে</label>
+        <textarea id="hwDetails" placeholder="যেমন: অধ্যায় ২ এর ১ থেকে ১০ নম্বর অংক করে আনবে"></textarea>
+        <label for="hwDue">জমা দেওয়ার তারিখ</label>
+        <input id="hwDue" type="date">
+        <button class="btn" onclick="publishHomework()">হোমওয়ার্ক দাও</button>
+        <div id="hwMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <h2>চলমান হোমওয়ার্ক</h2>
+        <div id="adminHwList"></div>
+      </div>
+    </div>
+
+    <div class="hidden" id="tab-routine">
+      <div class="card">
+        <h2 id="rtFormTitle">নতুন ক্লাস যোগ করো</h2>
+        <label for="rtDay">দিন</label>
+        <select id="rtDay"></select>
+        <label for="rtFrom">শুরুর পিরিয়ড</label>
+        <select id="rtFrom"></select>
+        <label for="rtTo">শেষ পিরিয়ড</label>
+        <select id="rtTo"></select>
+        <label class="chk"><input type="checkbox" id="rtFree" onchange="toggleFree()"> ফ্রি পিরিয়ড (ক্লাস নেই)</label>
+        <div id="rtFields">
+          <label for="rtSubject">সাবজেক্টের নাম</label>
+          <input id="rtSubject" placeholder="যেমন: Mathematics-I">
+          <label for="rtTeacher">শিক্ষক</label>
+          <input id="rtTeacher" placeholder="যেমন: AAK (RS)">
+          <label for="rtRoom">রুম</label>
+          <input id="rtRoom" placeholder="যেমন: 117">
+        </div>
+        <button class="btn" id="rtSaveBtn" onclick="saveRoutine()">ক্লাস যোগ করো</button>
+        <button class="btn light hidden" id="rtCancelBtn" onclick="resetRoutineForm()">বাতিল</button>
+        <div id="rtMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>রুটিনের লিস্ট</h2>
+        <div class="chips" id="adminDayChips"></div>
+        <div class="hidden" id="seedBox">
+          <div class="banner">এখন অ্যাপে ডিফল্ট রুটিন চলছে। এডিট করতে হলে আগে নিচের বাটন চেপে এটা Firebase এ সেভ করো।</div>
+          <button class="btn" onclick="seedRoutine()">ডিফল্ট রুটিন সেভ করো</button>
+          <div id="seedMsg" class="msg"></div>
+        </div>
+        <div id="adminRoutineList"></div>
+      </div>
+
+      <div class="card">
+        <h2>⏰ পিরিয়ডের সময়</h2>
+        <div class="hint">প্রতিটা পিরিয়ড কখন শুরু ও কখন শেষ হয় সেট করো।</div>
+        <div id="periodEditor"></div>
+        <button class="btn" onclick="savePeriods()">সময় সেভ করো</button>
+        <div id="ptMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="footer">PolyConnect · CST student project</div>
+</main>
+
+<nav class="nav">
+  <button class="active" data-page="home" onclick="go('home')">🏠<span>হোম</span></button>
+  <button data-page="routine" onclick="go('routine')">📅<span>রুটিন</span></button>
+  <button data-page="homework" onclick="go('homework')">📚<span>হোমওয়ার্ক</span></button>
+  <button data-page="notices" onclick="go('notices')">🔔<span>নোটিশ</span></button>
+  <button data-page="admin" onclick="go('admin')">👤<span>Admin</span></button>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* Firebase Config */
+const firebaseConfig = {
+  apiKey: "AIzaSyDI3QsVByC8ZO3vC23zU2dElCw3qrsYCTg",
+  authDomain: "polyconnect-38e87.firebaseapp.com",
+  projectId: "polyconnect-38e87",
+  storageBucket: "polyconnect-38e87.firebasestorage.app",
+  messagingSenderId: "267486053589",
+  appId: "1:267486053589:web:6849417a1ff5b6cd308e5c"
+};
+
+let db=null, auth=null;
+let notices=[];
+let homework=[];
+let selDay=null;
+let adminDay='Sunday';
+let editingId=null;
+let usingDefault=true;
+let lastDayKey='';
+const RING_C=339.29;
+const $=id=>document.getElementById(id);
+
+try {
+  if(typeof firebase!=="undefined"){
+    firebase.initializeApp(firebaseConfig);
+    db=firebase.firestore();
+    auth=firebase.auth();
+    db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  }
+} catch(e) {
+  console.error("Firebase initialization:",e);
+}
+
+/* ডিফল্ট পিরিয়ডের সময় (Admin থেকে বদলানো যাবে) */
+const DEFAULT_PERIODS=[
+  {from:'08:00',to:'08:45'},
+  {from:'08:45',to:'09:30'},
+  {from:'09:30',to:'10:15'},
+  {from:'10:15',to:'11:00'},
+  {from:'11:00',to:'11:45'},
+  {from:'11:45',to:'12:30'},
+  {from:'12:30',to:'13:15'}
+];
+
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday'];
+const ALL_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const BN_DAY={
+  Sunday:'রবিবার',Monday:'সোমবার',Tuesday:'মঙ্গলবার',
+  Wednesday:'বুধবার',Thursday:'বৃহস্পতিবার'
+};
+
+/* ডিফল্ট রুটিন (Firebase এ রুটিন না থাকলে এটা দেখাবে) */
+const DEFAULT_ROUTINE=[
+ {day:'Sunday',from:1,to:3,subject:'Computer Office Application',teacher:'RH (CST)',room:'SOFT-2'},
+ {day:'Sunday',from:4,to:4,subject:'Basic Electricity',teacher:'MSH (ET)',room:'SOFT-2'},
+ {day:'Sunday',from:5,to:6,subject:'Mathematics-I',teacher:'AAK (RS)',room:'NET'},
+ {day:'Sunday',from:7,to:7,subject:'Physics-I',teacher:'MKR (RS)',room:'NET'},
+
+ {day:'Monday',from:1,to:2,subject:'Mathematics-I',teacher:'AAK (RS)',room:'117'},
+ {day:'Monday',from:3,to:3,subject:'Basic Electricity',teacher:'MSH (ET)',room:'117'},
+ {day:'Monday',from:4,to:4,subject:'English-I',teacher:'MRA (RS)',room:'117'},
+ {day:'Monday',from:5,to:7,subject:'Engineering Drawing',teacher:'AH (CST)',room:'D3'},
+
+ {day:'Tuesday',from:1,to:1,free:true},
+ {day:'Tuesday',from:2,to:2,subject:'Bangla-I',teacher:'RS-1 (RS)',room:'124'},
+ {day:'Tuesday',from:3,to:4,subject:'Engineering Drawing',teacher:'AH (CST)',room:'D2'},
+ {day:'Tuesday',from:5,to:6,subject:'Physics-I',teacher:'MKR (RS)',room:'Chemistry Lab'},
+ {day:'Tuesday',from:7,to:7,free:true},
+
+ {day:'Wednesday',from:1,to:1,free:true},
+ {day:'Wednesday',from:2,to:2,subject:'Physics-I',teacher:'MKR (RS)',room:'SOFT-3'},
+ {day:'Wednesday',from:3,to:4,subject:'Computer Office Application',teacher:'RH (CST)',room:'SOFT-3'},
+ {day:'Wednesday',from:5,to:5,subject:'Bangla-I',teacher:'RS-1 (RS)',room:'SOFT-2'},
+ {day:'Wednesday',from:6,to:6,subject:'Basic Electricity',teacher:'MSH (ET)',room:'SOFT-2'},
+ {day:'Wednesday',from:7,to:7,free:true},
+
+ {day:'Thursday',from:1,to:3,subject:'Basic Electricity',teacher:'MSH (ET)',room:'AV'},
+ {day:'Thursday',from:4,to:5,subject:'Mathematics-I',teacher:'AAK (RS)',room:'NET'},
+ {day:'Thursday',from:6,to:6,subject:'English-I',teacher:'MRA (RS)',room:'NET'},
+ {day:'Thursday',from:7,to:7,subject:'Physics-I',teacher:'MKR (RS)',room:'NET'}
+];
+
+let routine=DEFAULT_ROUTINE.map(r=>({...r}));
+let periodTimes=DEFAULT_PERIODS.map(p=>({...p}));
+
+function el(tag,cls,text){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+function todayName(){return DAYS[new Date().getDay()]||null;}
+function entriesFor(day){return routine.filter(r=>r.day===day).sort((a,b)=>a.from-b.from);}
+function minutesOf(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
+function periodLabel(from,to){
+  return from===to?from+' নং পিরিয়ড':from+'–'+to+' নং পিরিয়ড';
+}
+function fmt12(t){
+  const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+  const [h,m]=t.split(':').map(Number);
+  const p=h<12?'সকাল':(h<16?'দুপুর':'বিকাল');
+  const h12=h%12===0?12:h%12;
+  return p+' '+bn(h12)+':'+bn(String(m).padStart(2,'0'));
+}
+function timeOf(r){
+  const a=periodTimes[r.from-1],b=periodTimes[r.to-1];
+  return a&&b?fmt12(a.from)+' – '+fmt12(b.to):'';
+}
+function rangeText(r){
+  const a=periodTimes[r.from-1],b=periodTimes[r.to-1];
+  return a&&b?fmt12(a.from)+' থেকে '+fmt12(b.to)+' পর্যন্ত':'';
+}
+function formatTime(ts){
+  if(!ts)return 'এইমাত্র';
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  return d.toLocaleString('bn-BD');
+}
+
+function go(name){
+  document.querySelectorAll('.page').forEach(p=>
+    p.classList.toggle('active',p.id==='page-'+name));
+  document.querySelectorAll('.nav button').forEach(b=>
+    b.classList.toggle('active',b.dataset.page===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function rowFor(r){
+  const row=el('div','row');
+  const slot=el('div','slot'+(r.free?' free':''),periodLabel(r.from,r.to));
+  const info=el('div','info');
+  info.append(el('b','',r.free?'ফ্রি পিরিয়ড':r.subject));
+  const bits=[timeOf(r)];
+  if(!r.free)bits.push(r.teacher,r.room?'রুম '+r.room:'');
+  info.append(el('small','',bits.filter(Boolean).join(' · ')));
+  row.append(slot,info);
+  return row;
+}
+
+function renderChips(){
+  const box=$('dayChips');
+  box.replaceChildren();
+  DAYS.forEach(d=>{
+    const b=el('button','chip'+(d===selDay?' active':''),BN_DAY[d]);
+    b.onclick=()=>{selDay=d;renderChips();renderRoutine();};
+    box.append(b);
+  });
+}
+
+function renderRoutine(){
+  const list=$('routineList');
+  list.replaceChildren();
+  const items=entriesFor(selDay);
+  if(!items.length){list.append(el('div','empty','এই দিনে কোনো ক্লাস নেই।'));return;}
+  items.forEach(r=>list.append(rowFor(r)));
+}
+
+function renderToday(){
+  const box=$('todayList');
+  box.replaceChildren();
+  const day=todayName();
+  const items=day?entriesFor(day):[];
+  if(!items.length){box.append(el('div','empty','আজ কোনো ক্লাস নেই।'));return;}
+  items.forEach(r=>box.append(rowFor(r)));
+}
+
+/* আগামীকাল / পরবর্তী ক্লাসের দিন */
+function nextClassDay(){
+  const t=new Date().getDay();
+  for(let i=1;i<=7;i++){
+    const name=ALL_DAYS[(t+i)%7];
+    if(DAYS.includes(name)&&entriesFor(name).length)return {name,offset:i};
+  }
+  return null;
+}
+
+function renderTomorrow(){
+  const nd=nextClassDay();
+  const title=$('tmTitle'),box=$('tmList');
+  box.replaceChildren();
+  if(!nd){
+    title.textContent='আগামীকালের ক্লাস';
+    box.append(el('div','empty','কোনো ক্লাস পাওয়া যায়নি।'));
+    return;
+  }
+  if(nd.offset===1){
+    title.textContent='আগামীকালের ক্লাস · '+BN_DAY[nd.name];
+  }else{
+    title.textContent='পরবর্তী ক্লাস · '+BN_DAY[nd.name];
+    box.append(el('div','hint','আগামীকাল ক্লাস নেই।'));
+  }
+  entriesFor(nd.name).forEach(r=>box.append(rowFor(r)));
+}
+
+function setNextFuture(){
+  const nd=nextClassDay();
+  if(!nd){
+    $('nextName').textContent='—';
+    $('nextSub').textContent='';
+    $('nextTag').textContent='';
+    return;
+  }
+  const items=entriesFor(nd.name);
+  const f=items.find(r=>!r.free)||items[0];
+  $('nextName').textContent=f.free?'ফ্রি পিরিয়ড':f.subject;
+  $('nextSub').textContent=rangeText(f)+(f.room?' · রুম '+f.room:'');
+  $('nextTag').textContent=nd.offset===1?'কাল':BN_DAY[nd.name];
+}
+
+function setPill(on,text){
+  const p=$('statusPill');
+  p.classList.toggle('off',!on);
+  $('statusText').textContent=text;
+}
+
+function updateLive(){
+  const now=new Date();
+  const day=todayName();
+
+  const key=todayStr();
+  if(key!==lastDayKey){
+    lastDayKey=key;
+    renderToday();
+    renderTomorrow();
+  }
+
+  $('todayDate').textContent=
+    now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  const currentClass=$('currentClass');
+  const roomText=$('roomText');
+  const timeText=$('timeText');
+  const ringWrap=$('ringWrap');
+  const progressWrap=$('progressWrap');
+
+  ringWrap.style.display='none';
+  progressWrap.classList.add('hidden');
+
+  if(!day){
+    setPill(false,'ছুটির দিন');
+    currentClass.textContent='আজ ক্লাস নেই';
+    roomText.textContent='রবি থেকে বৃহস্পতিবার ক্লাস হয়';
+    timeText.textContent='';
+    setNextFuture();
+    return;
+  }
+
+  const blocks=entriesFor(day).map(r=>{
+    const a=periodTimes[r.from-1];
+    const b=periodTimes[r.to-1];
+    if(!a||!b)return null;
+    return {r,start:minutesOf(a.from),end:minutesOf(b.to),label:fmt12(a.from)+' থেকে '+fmt12(b.to)+' পর্যন্ত'};
+  }).filter(Boolean);
+
+  const mins=now.getHours()*60+now.getMinutes();
+  const cur=blocks.find(b=>mins>=b.start&&mins<b.end);
+  const next=blocks.find(b=>b.start>mins);
+
+  if(cur){
+    const total=cur.end-cur.start;
+    const elapsed=mins-cur.start;
+    const left=cur.end-mins;
+    setPill(!cur.r.free,cur.r.free?'ফ্রি পিরিয়ড':'বর্তমান ক্লাস');
+    currentClass.textContent=cur.r.free?'ফ্রি পিরিয়ড':cur.r.subject;
+    roomText.textContent=cur.r.free?'এই সময়ে ক্লাস নেই':(cur.r.room?'রুম '+cur.r.room:'');
+    timeText.textContent=cur.label+' · '+total+' মিনিট';
+
+    if(!cur.r.free){
+      ringWrap.style.display='block';
+      $('ringFg').style.strokeDashoffset=RING_C*(1-left/total);
+      $('ringMin').textContent=left;
+      progressWrap.classList.remove('hidden');
+      $('progressFill').style.width=Math.min(100,elapsed/total*100)+'%';
+      $('progStart').textContent=elapsed+' মিনিট গেছে';
+      $('progLeft').textContent=left+' মিনিট বাকি';
+    }
+  }else if(next){
+    setPill(false,'পরবর্তী ক্লাস বাকি');
+    currentClass.textContent='পরবর্তী ক্লাসের অপেক্ষায়';
+    roomText.textContent=next.r.free?'পরবর্তী সময় ফ্রি পিরিয়ড':(next.r.room?'রুম '+next.r.room:'');
+    timeText.textContent='শুরু হবে '+fmt12(periodTimes[next.r.from-1].from);
+  }else{
+    setPill(false,'আজকের ক্লাস শেষ');
+    currentClass.textContent='আজকের সব ক্লাস শেষ';
+    roomText.textContent='';
+    timeText.textContent='';
+  }
+
+  if(next){
+    $('nextName').textContent=next.r.free?'ফ্রি পিরিয়ড':next.r.subject;
+    $('nextSub').textContent=next.label+(next.r.room?' · রুম '+next.r.room:'');
+    $('nextTag').textContent='আজ';
+  }else{
+    setNextFuture();
+  }
+}
+
+/* রুটিন (Firebase থেকে) */
+function refreshRoutineUI(){
+  renderRoutine();
+  renderToday();
+  renderTomorrow();
+  updateLive();
+  fillSubjects();
+  renderAdminRoutine();
+}
+
+function startRoutine(){
+  if(!db)return;
+  db.collection('routine').onSnapshot(snap=>{
+    if(snap.empty){
+      routine=DEFAULT_ROUTINE.map(r=>({...r}));
+      usingDefault=true;
+    }else{
+      routine=snap.docs.map(d=>({id:d.id,...d.data()}));
+      usingDefault=false;
+    }
+    refreshRoutineUI();
+  },err=>console.error(err));
+
+  db.collection('settings').doc('periods').onSnapshot(doc=>{
+    const t=doc.exists?doc.data().times:null;
+    periodTimes=(Array.isArray(t)&&t.length===7)?t:DEFAULT_PERIODS.map(p=>({...p}));
+    renderPeriodEditor();
+    renderRoutine();renderToday();renderTomorrow();renderAdminRoutine();
+    updateLive();
+  },err=>console.error(err));
+}
+
+/* নোটিশ */
+function renderNotices(){
+  const list=$('noticeList');
+  const preview=$('noticePreview');
+  list.replaceChildren();
+  preview.replaceChildren();
+  $('noticeCount').textContent=notices.length+' টি';
+
+  if(!notices.length){
+    list.append(el('div','empty','এখনও কোনো নোটিশ নেই।'));
+    preview.append(el('div','empty','এখনও কোনো নোটিশ নেই।'));
+  }
+
+  notices.forEach((n,i)=>{
+    const box=el('div','notice');
+    box.append(el('b','',n.title||'নোটিশ'),el('p','',n.body||''),el('div','meta2',formatTime(n.createdAt)));
+    list.append(box);
+
+    if(i<2){
+      const p=el('div','notice');
+      p.append(el('b','',n.title||'নোটিশ'),el('div','meta2',formatTime(n.createdAt)));
+      preview.append(p);
+    }
+  });
+  renderAdminNotices();
+}
+
+function startNotices(){
+  if(!db){
+    $('noticeStatus').textContent='Firebase সংযোগ করা যায়নি। ইন্টারনেট ও কনফিগারেশন পরীক্ষা করো।';
+    renderNotices();
+    return;
+  }
+  db.collection('notices').orderBy('createdAt','desc').onSnapshot(snap=>{
+    notices=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('noticeStatus').textContent='';
+    renderNotices();
+  },err=>{
+    $('noticeStatus').textContent='নোটিশ লোড হয়নি। Firebase Rules পরীক্ষা করো।';
+    console.error(err);
+  });
+}
+
+/* হোমওয়ার্ক */
+function todayStr(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function daysLeft(due){
+  if(!due)return null;
+  const a=new Date(due+'T00:00:00');
+  const b=new Date(todayStr()+'T00:00:00');
+  return Math.round((a-b)/86400000);
+}
+function dueText(due){
+  const n=daysLeft(due);
+  if(n===null)return 'জমার তারিখ নেই';
+  const bn=new Date(due+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long'});
+  if(n<0)return 'মেয়াদ শেষ · '+bn;
+  if(n===0)return 'আজই জমা · '+bn;
+  if(n===1)return 'আগামীকাল জমা · '+bn;
+  return n.toLocaleString('bn-BD')+' দিন বাকি · '+bn;
+}
+function isRunning(h){const n=daysLeft(h.due);return n===null||n>=0;}
+
+function fillSubjects(){
+  const sel=$('hwSubject');
+  const old=sel.value;
+  sel.replaceChildren();
+  const subs=[...new Set(routine.filter(r=>!r.free&&r.subject).map(r=>r.subject))];
+  subs.forEach(s=>{
+    const o=document.createElement('option');
+    o.value=s;o.textContent=s;sel.append(o);
+  });
+  if(subs.includes(old))sel.value=old;
+}
+
+function renderHomework(){
+  const list=$('hwList');
+  list.replaceChildren();
+  const running=homework.filter(isRunning)
+    .sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  $('hwCount').textContent=running.length.toLocaleString('bn-BD')+' টি';
+
+  if(!running.length)list.append(el('div','empty','এখন কোনো হোমওয়ার্ক নেই। 🎉'));
+
+  running.forEach(h=>{
+    const n=daysLeft(h.due);
+    const box=el('div','notice hw'+(n!==null&&n<=1?' soon':''));
+    box.append(el('span','subj',h.subject||'সাবজেক্ট'),
+      el('p','',h.details||''),
+      el('div','due','⏳ '+dueText(h.due)),
+      el('div','meta2','দেওয়া হয়েছে: '+formatTime(h.createdAt)));
+    list.append(box);
+  });
+
+  const t=$('hwHomeText');
+  const tag=$('hwHomeTag');
+  if(running.length){
+    t.textContent=running.length.toLocaleString('bn-BD')+' টি হোমওয়ার্ক চলছে';
+    tag.textContent='দেখো';
+  }else{
+    t.textContent='কোনো হোমওয়ার্ক নেই';
+    tag.textContent='✓';
+  }
+  renderAdminHomework();
+}
+
+function startHomework(){
+  if(!db){
+    $('hwStatus').textContent='Firebase সংযোগ করা যায়নি।';
+    renderHomework();
+    return;
+  }
+  db.collection('homework').orderBy('createdAt','desc').onSnapshot(snap=>{
+    homework=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('hwStatus').textContent='';
+    renderHomework();
+  },err=>{
+    $('hwStatus').textContent='হোমওয়ার্ক লোড হয়নি। Firebase Rules পরীক্ষা করো।';
+    console.error(err);
+    renderHomework();
+  });
+}
+
+function publishHomework(){
+  const subject=$('hwSubject').value;
+  const details=$('hwDetails').value.trim();
+  const due=$('hwDue').value;
+
+  if(!subject||!details){setMsg('hwMsg','সাবজেক্ট ও হোমওয়ার্কের বিবরণ দাও।',false);return;}
+  if(!auth||!auth.currentUser||!db){setMsg('hwMsg','আগে Admin হিসেবে লগইন করো।',false);return;}
+
+  db.collection('homework').add({
+    subject,details,due:due||'',
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(()=>{
+    $('hwDetails').value='';
+    $('hwDue').value='';
+    setMsg('hwMsg','হোমওয়ার্ক দেওয়া হয়েছে।',true);
+  }).catch(err=>{
+    console.error(err);
+    setMsg('hwMsg','হোমওয়ার্ক দেওয়া যায়নি। Firebase Rules পরীক্ষা করো।',false);
+  });
+}
+
+function renderAdminHomework(){
+  const list=$('adminHwList');
+  if(!list)return;
+  list.replaceChildren();
+  if(!homework.length)list.append(el('div','empty','কোনো হোমওয়ার্ক নেই।'));
+  homework.forEach(h=>{
+    const box=el('div','notice hw');
+    box.append(el('span','subj',h.subject||''),
+      el('p','',h.details||''),
+      el('div','due',dueText(h.due)));
+    const del=el('button','btn danger','কেটে দাও');
+    del.onclick=()=>{
+      if(!confirm('এই হোমওয়ার্কটি মুছে ফেলবে?'))return;
+      if(!db||!auth||!auth.currentUser)return;
+      db.collection('homework').doc(h.id).delete().catch(console.error);
+    };
+    box.append(del);
+    list.append(box);
+  });
+}
+
+/* Admin: রুটিন */
+function initRoutineForm(){
+  DAYS.forEach(d=>{
+    const o=document.createElement('option');o.value=d;o.textContent=BN_DAY[d];$('rtDay').append(o);
+  });
+  for(let i=1;i<=7;i++){
+    ['rtFrom','rtTo'].forEach(id=>{
+      const o=document.createElement('option');o.value=i;o.textContent=i+' নং পিরিয়ড';$(id).append(o);
+    });
+  }
+  $('rtDay').value=adminDay;
+}
+
+function toggleFree(){
+  $('rtFields').classList.toggle('hidden',$('rtFree').checked);
+}
+
+function resetRoutineForm(){
+  editingId=null;
+  $('rtSubject').value='';
+  $('rtTeacher').value='';
+  $('rtRoom').value='';
+  $('rtFree').checked=false;
+  $('rtFrom').value=1;
+  $('rtTo').value=1;
+  $('rtFormTitle').textContent='নতুন ক্লাস যোগ করো';
+  $('rtSaveBtn').textContent='ক্লাস যোগ করো';
+  $('rtCancelBtn').classList.add('hidden');
+  toggleFree();
+}
+
+function startEdit(r){
+  if(usingDefault){setMsg('rtMsg','আগে নিচের বাটন চেপে ডিফল্ট রুটিন সেভ করো।',false);return;}
+  editingId=r.id;
+  $('rtDay').value=r.day;
+  $('rtFrom').value=r.from;
+  $('rtTo').value=r.to;
+  $('rtFree').checked=!!r.free;
+  $('rtSubject').value=r.subject||'';
+  $('rtTeacher').value=r.teacher||'';
+  $('rtRoom').value=r.room||'';
+  toggleFree();
+  $('rtFormTitle').textContent='ক্লাস এডিট করো';
+  $('rtSaveBtn').textContent='আপডেট করো';
+  $('rtCancelBtn').classList.remove('hidden');
+  setMsg('rtMsg','',true);
+  $('rtFormTitle').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function saveRoutine(){
+  if(!auth||!auth.currentUser||!db){setMsg('rtMsg','আগে Admin হিসেবে লগইন করো।',false);return;}
+  if(usingDefault){setMsg('rtMsg','আগে নিচের বাটন চেপে ডিফল্ট রুটিন সেভ করো।',false);return;}
+
+  const day=$('rtDay').value;
+  const from=Number($('rtFrom').value);
+  const to=Number($('rtTo').value);
+  const free=$('rtFree').checked;
+  const subject=$('rtSubject').value.trim();
+  const teacher=$('rtTeacher').value.trim();
+  const room=$('rtRoom').value.trim();
+
+  if(from>to){setMsg('rtMsg','শুরুর পিরিয়ড শেষ পিরিয়ডের আগে হতে হবে।',false);return;}
+  if(!free&&!subject){setMsg('rtMsg','সাবজেক্টের নাম দাও।',false);return;}
+
+  const clash=routine.some(r=>r.day===day&&r.id!==editingId&&r.from<=to&&r.to>=from);
+  if(clash){setMsg('rtMsg','ওই দিনের ওই পিরিয়ডে আগে থেকেই ক্লাস আছে। আগে সেটা মুছো বা এডিট করো।',false);return;}
+
+  const data={day,from,to,free};
+  if(!free){data.subject=subject;data.teacher=teacher;data.room=room;}
+
+  const wasEdit=!!editingId;
+  const col=db.collection('routine');
+  const p=wasEdit?col.doc(editingId).set(data):col.add(data);
+  p.then(()=>{
+    adminDay=day;
+    resetRoutineForm();
+    setMsg('rtMsg',wasEdit?'ক্লাস আপডেট হয়েছে।':'ক্লাস যোগ হয়েছে।',true);
+    renderAdminRoutine();
+  }).catch(err=>{
+    console.error(err);
+    setMsg('rtMsg','সেভ হয়নি। Firebase Rules পরীক্ষা করো।',false);
+  });
+}
+
+function deleteRoutine(r){
+  if(usingDefault){setMsg('rtMsg','আগে নিচের বাটন চেপে ডিফল্ট রুটিন সেভ করো।',false);return;}
+  if(!confirm('এই ক্লাসটি মুছে ফেলবে?'))return;
+  if(!db||!auth||!auth.currentUser)return;
+  db.collection('routine').doc(r.id).delete().catch(err=>{
+    console.error(err);
+    setMsg('rtMsg','মোছা হয়নি। Firebase Rules পরীক্ষা করো।',false);
+  });
+}
+
+function seedRoutine(){
+  if(!auth||!auth.currentUser||!db){setMsg('seedMsg','আগে Admin হিসেবে লগইন করো।',false);return;}
+  const batch=db.batch();
+  DEFAULT_ROUTINE.forEach(r=>batch.set(db.collection('routine').doc(),r));
+  setMsg('seedMsg','সেভ হচ্ছে...',true);
+  batch.commit().then(()=>{
+    setMsg('seedMsg','রুটিন সেভ হয়েছে। এখন এডিট করতে পারো।',true);
+  }).catch(err=>{
+    console.error(err);
+    setMsg('seedMsg','সেভ হয়নি। Firebase Rules এ routine যোগ করেছ কি না দেখো।',false);
+  });
+}
+
+function renderAdminRoutine(){
+  const chips=$('adminDayChips');
+  if(!chips)return;
+  chips.replaceChildren();
+  DAYS.forEach(d=>{
+    const b=el('button','chip'+(d===adminDay?' active':''),BN_DAY[d]);
+    b.onclick=()=>{adminDay=d;$('rtDay').value=d;renderAdminRoutine();};
+    chips.append(b);
+  });
+  $('seedBox').classList.toggle('hidden',!usingDefault);
+
+  const list=$('adminRoutineList');
+  list.replaceChildren();
+  const items=entriesFor(adminDay);
+  if(!items.length){list.append(el('div','empty','এই দিনে কোনো ক্লাস নেই।'));return;}
+  items.forEach(r=>{
+    const box=el('div','arow');
+    box.append(rowFor(r));
+    const acts=el('div','acts');
+    const eb=el('button','btn light small','✏️ এডিট');
+    eb.onclick=()=>startEdit(r);
+    const xb=el('button','btn danger small','মুছো');
+    xb.onclick=()=>deleteRoutine(r);
+    acts.append(eb,xb);
+    box.append(acts);
+    list.append(box);
+  });
+}
+
+function renderPeriodEditor(){
+  const box=$('periodEditor');
+  if(!box)return;
+  box.replaceChildren();
+  periodTimes.forEach((p,i)=>{
+    const row=el('div','prow');
+    const a=document.createElement('input');
+    a.type='time';a.value=p.from;a.id='pf'+i;
+    const b=document.createElement('input');
+    b.type='time';b.value=p.to;b.id='pt'+i;
+    row.append(el('span','',(i+1)+' নং'),a,b);
+    box.append(row);
+  });
+}
+
+function savePeriods(){
+  if(!auth||!auth.currentUser||!db){setMsg('ptMsg','আগে Admin হিসেবে লগইন করো।',false);return;}
+  const times=[];
+  for(let i=0;i<7;i++){
+    const f=$('pf'+i).value;
+    const t=$('pt'+i).value;
+    if(!f||!t||minutesOf(f)>=minutesOf(t)){
+      setMsg('ptMsg',(i+1)+' নং পিরিয়ডের সময় ঠিক করো।',false);return;
+    }
+    times.push({from:f,to:t});
+  }
+  db.collection('settings').doc('periods').set({times}).then(()=>{
+    setMsg('ptMsg','পিরিয়ডের সময় সেভ হয়েছে।',true);
+  }).catch(err=>{
+    console.error(err);
+    setMsg('ptMsg','সেভ হয়নি। Firebase Rules এ settings যোগ করেছ কি না দেখো।',false);
+  });
+}
+
+/* Admin: সাধারণ */
+function setMsg(id,text,ok){
+  const e=$(id);
+  e.textContent=text;
+  e.className='msg '+(ok?'ok':'err');
+}
+function adminLogin(){
+  const email=$('adminEmail').value.trim();
+  const pass=$('adminPass').value;
+  if(!auth){setMsg('loginMsg','Firebase সংযোগ নেই।',false);return;}
+  if(!email||!pass){setMsg('loginMsg','ইমেইল ও পাসওয়ার্ড দাও।',false);return;}
+
+  setMsg('loginMsg','লগইন হচ্ছে...',true);
+  auth.signInWithEmailAndPassword(email,pass)
+    .then(()=>{
+      $('adminPass').value='';
+      setMsg('loginMsg','লগইন সফল হয়েছে।',true);
+    })
+    .catch(err=>{
+      console.error(err);
+      setMsg('loginMsg','লগইন হয়নি। ইমেইল, পাসওয়ার্ড ও Firebase Auth পরীক্ষা করো।',false);
+    });
+}
+function adminLogout(){if(auth)auth.signOut();}
+
+function setAdminVisible(on){
+  $('loginBox').classList.toggle('hidden',on);
+  $('adminArea').classList.toggle('hidden',!on);
+}
+function adminTab(name){
+  ['notice','hw','routine'].forEach(t=>
+    $('tab-'+t).classList.toggle('hidden',t!==name));
+  document.querySelectorAll('.admintabs .chip[data-tab]').forEach(b=>
+    b.classList.toggle('active',b.dataset.tab===name));
+}
+
+function publishNotice(){
+  const title=$('noticeTitle').value.trim();
+  const body=$('noticeBody').value.trim();
+
+  if(!title||!body){setMsg('publishMsg','শিরোনাম ও বিস্তারিত লিখো।',false);return;}
+  if(!auth||!auth.currentUser||!db){setMsg('publishMsg','আগে Admin হিসেবে লগইন করো।',false);return;}
+
+  db.collection('notices').add({
+    title,body,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(()=>{
+    $('noticeTitle').value='';
+    $('noticeBody').value='';
+    setMsg('publishMsg','নোটিশ প্রকাশ হয়েছে।',true);
+  }).catch(err=>{
+    console.error(err);
+    setMsg('publishMsg','নোটিশ প্রকাশ হয়নি। Firebase Rules পরীক্ষা করো।',false);
+  });
+}
+
+function renderAdminNotices(){
+  const list=$('adminNoticeList');
+  if(!list)return;
+  list.replaceChildren();
+
+  notices.forEach(n=>{
+    const box=el('div','notice');
+    box.append(el('b','',n.title||'নোটিশ'),el('div','meta2',formatTime(n.createdAt)));
+    const del=el('button','btn danger','মুছে ফেলো');
+    del.onclick=()=>{
+      if(!confirm('এই নোটিশটি মুছে ফেলবে?'))return;
+      if(!db||!auth||!auth.currentUser)return;
+      db.collection('notices').doc(n.id).delete().catch(console.error);
+    };
+    box.append(del);
+    list.append(box);
+  });
+}
+
+/* শুরু */
+selDay=todayName()||'Sunday';
+adminDay=selDay;
+initRoutineForm();
+fillSubjects();
+renderChips();
+renderRoutine();
+renderToday();
+renderTomorrow();
+renderPeriodEditor();
+renderAdminRoutine();
+updateLive();
+setInterval(updateLive,1000);
+startRoutine();
+startNotices();
+startHomework();
+
+if(auth){
+  auth.onAuthStateChanged(user=>setAdminVisible(!!user));
+}else{
+  setAdminVisible(false);
+  setMsg('loginMsg','Firebase সংযোগ নেই।',false);
+}
+</script>
+</body>
+</html>
